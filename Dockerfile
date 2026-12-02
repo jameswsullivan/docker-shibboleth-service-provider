@@ -21,7 +21,10 @@ RUN apt-get install -y apache2 apache2-utils libapache2-mod-shib && \
 
 RUN rm -f /etc/apache2/sites-available/* && \
     rm -f /etc/shibboleth/attribute-map.xml && \
-    rm -f /etc/shibboleth/shibboleth2.xml
+    rm -f /etc/shibboleth/shibboleth2.xml && \
+    rm -f /etc/shibboleth/protocols.xml
+
+COPY configs/protocols.xml /etc/shibboleth/protocols.xml
 
 WORKDIR /opt/shibboleth
 
